@@ -31,8 +31,7 @@ jobs:
       - name: 🎨 Check code formatting (FAIL ON UNFORMATTED)
         run: |
           echo "🎨 Enforcing code formatting standards..."
-          cargo fmt --all -- --check
-          if [ $? -ne 0 ]; then
+          if ! cargo fmt --all -- --check; then
             echo "❌ Code is not formatted according to rustfmt.toml"
             echo "Run 'cargo fmt --all' to fix formatting issues"
             exit 1

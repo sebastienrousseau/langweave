@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- **The API docs move to docs.langweave.com**, on Cloudflare Workers
+  instead of GitHub Pages, through the shared `docs.yml` with `host:
+  cloudflare`. `/` and `/langweave` answer with a 301 to
+  `/langweave/index.html`, every page gets security headers, a missing
+  page gets a 404 status, and doc.langweave.com answers with a 301 to
+  the same path on docs.langweave.com.
+
 ## [0.0.4] - 2026-11-01
 
 ### Changed
