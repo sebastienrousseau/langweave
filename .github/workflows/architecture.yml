@@ -60,7 +60,7 @@ jobs:
         id: arch_check
         run: |
           python3 scripts/check_architecture.py
-          echo "exit_code=$?" >> $GITHUB_OUTPUT
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
 
       - name: Upload architecture report
         if: always()

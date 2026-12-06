@@ -53,10 +53,10 @@ jobs:
             echo "⚠️ Outdated dependencies detected in nightly check"
 
             # Store results for the security scan
-            echo "DEPENDENCIES_OUTDATED=true" >> $GITHUB_ENV
+            echo "DEPENDENCIES_OUTDATED=true" >> "$GITHUB_ENV"
           else
             echo "✅ All dependencies are up to date"
-            echo "DEPENDENCIES_OUTDATED=false" >> $GITHUB_ENV
+            echo "DEPENDENCIES_OUTDATED=false" >> "$GITHUB_ENV"
           fi
 
       - name: 🔒 Security audit on latest dependencies
@@ -84,22 +84,24 @@ jobs:
           echo "📋 Generating dependency analysis report..."
 
           # Generate comprehensive dependency information
-          echo "# Nightly Dependency Report - $(date)" > dependency_report.md
-          echo "" >> dependency_report.md
+          {
+            echo "# Nightly Dependency Report - $(date)"
+            echo ""
 
-          echo "## Current Dependencies" >> dependency_report.md
-          cargo tree --format "{p} {l}" >> dependency_report.md
-          echo "" >> dependency_report.md
+            echo "## Current Dependencies"
+            cargo tree --format "{p} {l}"
+            echo ""
 
-          if [ "$DEPENDENCIES_OUTDATED" = "true" ]; then
-            echo "## Outdated Dependencies" >> dependency_report.md
-            cargo outdated >> dependency_report.md
-            echo "" >> dependency_report.md
-          fi
+            if [ "$DEPENDENCIES_OUTDATED" = "true" ]; then
+              echo "## Outdated Dependencies"
+              cargo outdated
+              echo ""
+            fi
 
-          echo "## Security Audit Results" >> dependency_report.md
-          cargo-audit audit --format json > audit_results.json
-          echo "No vulnerabilities found as of $(date)" >> dependency_report.md
+            echo "## Security Audit Results"
+            cargo-audit audit --format json > audit_results.json
+            echo "No vulnerabilities found as of $(date)"
+          } > dependency_report.md
 
           cat dependency_report.md
 
@@ -263,35 +265,37 @@ jobs:
           echo "📊 Generating nightly maintenance report..."
 
           # Create comprehensive maintenance report
-          echo "# Nightly Maintenance Report - $(date)" > maintenance_report.md
-          echo "" >> maintenance_report.md
+          {
+            echo "# Nightly Maintenance Report - $(date)"
+            echo ""
 
-          echo "## Job Status Summary" >> maintenance_report.md
-          echo "- Dependency Updates: ${{ needs.dependency-updates.result }}" >> maintenance_report.md
-          echo "- Nightly Compiler: ${{ needs.nightly-compiler.result }}" >> maintenance_report.md
-          echo "- Extended Tests: ${{ needs.extended-tests.result }}" >> maintenance_report.md
-          echo "" >> maintenance_report.md
+            echo "## Job Status Summary"
+            echo "- Dependency Updates: ${{ needs.dependency-updates.result }}"
+            echo "- Nightly Compiler: ${{ needs.nightly-compiler.result }}"
+            echo "- Extended Tests: ${{ needs.extended-tests.result }}"
+            echo ""
 
-          echo "## Next Actions Required" >> maintenance_report.md
-          if [ "${{ needs.dependency-updates.result }}" != "success" ]; then
-            echo "- ⚠️ Review dependency update issues" >> maintenance_report.md
-          fi
+            echo "## Next Actions Required"
+            if [ "${{ needs.dependency-updates.result }}" != "success" ]; then
+              echo "- ⚠️ Review dependency update issues"
+            fi
 
-          if [ "${{ needs.nightly-compiler.result }}" != "success" ]; then
-            echo "- ⚠️ Investigate nightly compiler compatibility" >> maintenance_report.md
-          fi
+            if [ "${{ needs.nightly-compiler.result }}" != "success" ]; then
+              echo "- ⚠️ Investigate nightly compiler compatibility"
+            fi
 
-          if [ "${{ needs.extended-tests.result }}" != "success" ]; then
-            echo "- ⚠️ Address extended test failures" >> maintenance_report.md
-          fi
+            if [ "${{ needs.extended-tests.result }}" != "success" ]; then
+              echo "- ⚠️ Address extended test failures"
+            fi
 
-          echo "" >> maintenance_report.md
-          echo "## Health Status" >> maintenance_report.md
-          if [ "${{ needs.dependency-updates.result }}" = "success" ] && [ "${{ needs.extended-tests.result }}" = "success" ]; then
-            echo "🟢 Project health: GOOD" >> maintenance_report.md
-          else
-            echo "🟡 Project health: NEEDS ATTENTION" >> maintenance_report.md
-          fi
+            echo ""
+            echo "## Health Status"
+            if [ "${{ needs.dependency-updates.result }}" = "success" ] && [ "${{ needs.extended-tests.result }}" = "success" ]; then
+              echo "🟢 Project health: GOOD"
+            else
+              echo "🟡 Project health: NEEDS ATTENTION"
+            fi
+          } > maintenance_report.md
 
           cat maintenance_report.md
 
