@@ -43,7 +43,7 @@ highlight = "all"
 
 # List of crates to deny for security reasons
 deny = [
-    { crate = "openssl@<1.0" },
+    { crate = "openssl" },
     { crate = "md5" },
     { crate = "sha1" },
 ]
